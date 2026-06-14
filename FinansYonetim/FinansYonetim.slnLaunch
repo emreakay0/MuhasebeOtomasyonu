@@ -1,0 +1,11 @@
+[
+  {
+    "Name": "FinansYonetim.UI (WPF)",
+    "Projects": [
+      {
+        "Path": "src\\FinansYonetim.UI\\FinansYonetim.UI.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

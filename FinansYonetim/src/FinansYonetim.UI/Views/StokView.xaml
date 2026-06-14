@@ -1,0 +1,61 @@
+<UserControl x:Class="FinansYonetim.UI.Views.StokView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource PanelStyle}" Margin="0,0,0,16"
+                Visibility="{Binding IsEditing, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,8,0">
+                    <TextBlock Text="Kod" Style="{StaticResource FieldLabelStyle}"/>
+                    <TextBox Text="{Binding Kod}" Style="{StaticResource InputStyle}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="8,0">
+                    <TextBlock Text="Urun Adi" Style="{StaticResource FieldLabelStyle}"/>
+                    <TextBox Text="{Binding Ad}" Style="{StaticResource InputStyle}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Margin="8,0">
+                    <TextBlock Text="Satis Fiyati" Style="{StaticResource FieldLabelStyle}"/>
+                    <TextBox Text="{Binding SatisFiyati}" Style="{StaticResource InputStyle}"/>
+                </StackPanel>
+                <Button Grid.Column="3" Content="Kaydet" Command="{Binding SaveCommand}" Style="{StaticResource PrimaryButtonStyle}" VerticalAlignment="Bottom"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Style="{StaticResource PanelStyle}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,14">
+                    <TextBox Width="220" Text="{Binding SearchText}" Style="{StaticResource InputStyle}" Margin="0,0,8,0"/>
+                    <Button Content="Ara" Command="{Binding LoadCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0"/>
+                    <Button Content="+ Yeni Stok" Command="{Binding NewStokCommand}" Style="{StaticResource PrimaryButtonStyle}"/>
+                </StackPanel>
+                <DataGrid ItemsSource="{Binding Stoklar}" Style="{StaticResource DataGridStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Kod" Binding="{Binding Kod}" Width="70"/>
+                        <DataGridTextColumn Header="Urun" Binding="{Binding Ad}" Width="*"/>
+                        <DataGridTextColumn Header="Miktar" Binding="{Binding MevcutMiktar}" Width="80"/>
+                        <DataGridTextColumn Header="Kritik" Binding="{Binding KritikStokSeviyesi}" Width="70"/>
+                        <DataGridTextColumn Header="Alis" Binding="{Binding AlisFiyati, StringFormat={}{0:N0}}" Width="90"/>
+                        <DataGridTextColumn Header="Satis" Binding="{Binding SatisFiyati, StringFormat={}{0:N0}}" Width="90"/>
+                        <DataGridTemplateColumn Width="90">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="Duzenle" Command="{Binding DataContext.EditStokCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}" Style="{StaticResource SecondaryButtonStyle}" Padding="8,4"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,127 @@
+<UserControl x:Class="FinansYonetim.UI.Views.UserView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource PanelStyle}" Margin="0,0,0,18"
+                Visibility="{Binding ShowForm, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Yeni Kullanici Olustur" Style="{StaticResource PanelTitleStyle}"/>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="Kullanici Adi" Style="{StaticResource FieldLabelStyle}"/>
+                        <TextBox Text="{Binding KullaniciAdi}" Style="{StaticResource InputStyle}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                        <TextBlock Text="Ad Soyad" Style="{StaticResource FieldLabelStyle}"/>
+                        <TextBox Text="{Binding AdSoyad}" Style="{StaticResource InputStyle}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                        <TextBlock Text="E-posta" Style="{StaticResource FieldLabelStyle}"/>
+                        <TextBox Text="{Binding Email}" Style="{StaticResource InputStyle}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="3" Margin="0,0,10,0">
+                        <TextBlock Text="Sifre" Style="{StaticResource FieldLabelStyle}"/>
+                        <TextBox Text="{Binding Password}" Style="{StaticResource InputStyle}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4" MinWidth="140">
+                        <TextBlock Text="Rol" Style="{StaticResource FieldLabelStyle}"/>
+                        <ComboBox ItemsSource="{Binding Roller}" SelectedItem="{Binding Rol}" Style="{StaticResource ComboStyle}" Margin="0,0,0,10"/>
+                        <Button Content="Kaydet" Command="{Binding SaveCommand}" Style="{StaticResource PrimaryButtonStyle}"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Style="{StaticResource PanelStyle}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,16">
+                    <TextBlock Text="Kullanici Listesi" Style="{StaticResource PanelTitleStyle}" Margin="0"/>
+                    <Button Content="+ Yeni Kullanici" Command="{Binding ShowNewFormCommand}" Style="{StaticResource PrimaryButtonStyle}"
+                            Margin="16,0,0,0" VerticalAlignment="Top"/>
+                    <Button Content="Yenile" Command="{Binding LoadCommand}" Style="{StaticResource SecondaryButtonStyle}"
+                            Margin="8,0,0,0" VerticalAlignment="Top"/>
+                </StackPanel>
+                <DataGrid ItemsSource="{Binding Users}" Style="{StaticResource DataGridStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Kullanici" Binding="{Binding KullaniciAdi}" Width="120"/>
+                        <DataGridTextColumn Header="Ad Soyad" Binding="{Binding AdSoyad}" Width="*"/>
+                        <DataGridTextColumn Header="E-posta" Binding="{Binding Email}" Width="180"/>
+                        <DataGridTextColumn Header="Rol" Binding="{Binding Rol}" Width="100"/>
+                        <DataGridTextColumn Header="Son Giris" Binding="{Binding LastLoginAt, StringFormat=dd.MM.yyyy HH:mm}" Width="130"/>
+                        <DataGridTemplateColumn Header="Durum" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border CornerRadius="8" Padding="8,4" HorizontalAlignment="Left">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="{StaticResource SuccessSoftBrush}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsActive}" Value="False">
+                                                        <Setter Property="Background" Value="{StaticResource DangerSoftBrush}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock FontSize="11" FontWeight="SemiBold">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Text" Value="Aktif"/>
+                                                    <Setter Property="Foreground" Value="{StaticResource SuccessBrush}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsActive}" Value="False">
+                                                            <Setter Property="Text" Value="Pasif"/>
+                                                            <Setter Property="Foreground" Value="{StaticResource DangerBrush}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="Islem" Width="130">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Command="{Binding DataContext.ToggleActiveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6">
+                                        <Button.Content>
+                                            <TextBlock>
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Text" Value="Pasif Yap"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsActive}" Value="False">
+                                                                <Setter Property="Text" Value="Aktif Yap"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Button.Content>
+                                    </Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>
